@@ -5,7 +5,8 @@ import { state, setParam } from '../state/effect-store';
 let viewer: Cesium.Viewer | null = null;
 let renderer: BoundaryRenderer | null = null;
 let currentBoundary: NormalizedBoundary | null = null;
-const source = new DataVSource();
+// DataV API 在 GitHub Pages 域名下返回 403，改用本地打包的边界数据
+const source = new DataVSource({ baseUrl: './data/' });
 
 /** 初始化 Cesium Viewer + 渲染器（不依赖 Ion token：底图用 ArcGIS 影像，无地形） */
 export async function initScene(container: HTMLElement): Promise<Cesium.Viewer> {
