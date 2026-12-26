@@ -1,0 +1,37 @@
+{
+  "name": "cesium-boundary-25d",
+  "version": "1.0.0",
+  "description": "CesiumJS 伪 2.5D 行政区划边界可视化：抬升顶面、阶梯墙体、底面轮廓 + 影像裁剪 + 边界扫光",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/cesium-boundary-25d.js",
+  "module": "./dist/cesium-boundary-25d.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/cesium-boundary-25d.js",
+      "default": "./dist/cesium-boundary-25d.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "dev": "vite build --watch"
+  },
+  "peerDependencies": {
+    "cesium": "^1.147.0 || ^1.148.0"
+  },
+  "dependencies": {
+    "@turf/bbox": "^7.1.0",
+    "@turf/bbox-clip": "^7.1.0",
+    "@turf/buffer": "^7.1.0",
+    "@turf/difference": "^7.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0"
+  }
+}
