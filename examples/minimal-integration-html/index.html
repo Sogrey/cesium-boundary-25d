@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cesium-boundary-25d · 单文件接入示例</title>
+    <!-- 加载顺序：Cesium → cesium-boundary-25d.iife.js → 业务代码 -->
+    <script>
+      window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+    <!-- 库的 IIFE 产物（构建后位于 packages/cesium-boundary-25d/dist/） -->
+    <script src="../../packages/cesium-boundary-25d/dist/cesium-boundary-25d.iife.js"></script>
+  </head>
+  <body>
+    <div id="cesiumContainer" style="width: 100vw; height: 100vh"></div>
+    <script>
+      (async () => {
+        const viewer = new Cesium.Viewer('cesiumContainer', {
+          baseLayer: false,
+          terrain: undefined,
+          animation: false,
+          timeline: false,
+          fullscreenButton: false,
+          geocoder: false,
+          homeButton: false,
+          navigationHelpButton: false,
+          sceneModePicker: false,
+          baseLayerPicker: false,
+          infoBox: false,
+          selectionIndicator: false,
+        });
+
+        viewer.imageryLayers.addImageryProvider(
+          await Cesium.ArcGisMapServerImageryProvider.fromUrl(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
+          ),
+        );
+
+        const renderer = new CesiumBoundary25d.BoundaryRenderer(viewer.scene);
+        new CesiumBoundary25d.DataVSource().load('320000').then((boundary) => {
+          renderer.create(boundary);
+          viewer.camera.setView({
+            destination: Cesium.Cartesian3.fromDegrees(119.1695, 32.9405, 1200000),
+            orientation: { heading: 0, pitch: (-90 * Math.PI) / 180, roll: 0 },
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
