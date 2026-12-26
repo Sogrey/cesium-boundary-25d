@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+*.log
+.temp/
+# Cesium 静态资源由 CI 从 node_modules 复制，不入库
+apps/workbench/public/cesium/

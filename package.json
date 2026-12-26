@@ -1,0 +1,10 @@
+{
+  "name": "cesium-boundary-25d-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter cesium-boundary-25d build && pnpm --filter workbench build",
+    "dev": "pnpm --filter cesium-boundary-25d build && pnpm --filter workbench dev"
+  }
+}
