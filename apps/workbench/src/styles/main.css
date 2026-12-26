@@ -1,0 +1,138 @@
+:root {
+  --panel-bg: rgba(18, 22, 30, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #e8edf5;
+  --text-secondary: #9aa6b8;
+  --text-muted: #6b7688;
+  --accent: #5ca9f2;
+  --accent-soft: rgba(92, 169, 242, 0.18);
+  --danger: #f27171;
+  --radius: 10px;
+  font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0f16;
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wb-input {
+  width: 100%;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.wb-input:focus {
+  border-color: var(--accent);
+}
+.wb-input::placeholder {
+  color: var(--text-muted);
+}
+/* 原生下拉弹窗：显式深色文字 + 白底，避免继承面板近白色导致文字不可见 */
+.wb-input option {
+  color: #1a1a1a;
+  background: #ffffff;
+}
+
+.wb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+.wb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid #0b0f16;
+}
+.wb-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid #0b0f16;
+}
+
+.wb-switch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.wb-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.wb-switch.on {
+  background: var(--accent);
+}
+.wb-switch.on::after {
+  transform: translateX(16px);
+}
+
+.wb-color-input {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.wb-color-input::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+.wb-color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
