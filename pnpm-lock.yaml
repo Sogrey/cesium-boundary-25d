@@ -33,6 +33,19 @@ importers:
         specifier: ^2.1.0
         version: 2.2.12(typescript@5.9.3)
 
+  examples/minimal-integration:
+    dependencies:
+      cesium:
+        specifier: ^1.148.1
+        version: 1.148.1
+      cesium-boundary-25d:
+        specifier: workspace:*
+        version: link:../../packages/cesium-boundary-25d
+    devDependencies:
+      vite:
+        specifier: ^5.4.0
+        version: 5.4.21
+
   packages/cesium-boundary-25d:
     dependencies:
       '@turf/bbox':
